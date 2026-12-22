@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dükkân Sistemi</title>
+<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Dükkân"><meta name="theme-color" content="#c3241c">
+<style>
+:root{--ink:#2b1b1a;--soft:#6f5b59;--line:#e6d9d7;--bg:#f7f2f1;--card:#fff;--main:#c3241c;--main2:#fbe5e2;--sun:#f4b740;--red:#a11d16;--redbg:#fbe5e2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--main);color:#fff;display:flex;align-items:center;gap:20px;padding:0 20px;flex-wrap:wrap}
+header h1{font-size:19px;margin:12px 0;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav button{background:none;border:0;border-bottom:4px solid transparent;color:#ffe3e0;padding:14px 14px 10px;cursor:pointer;font-weight:600}
+nav button.on{color:#fff;border-color:var(--sun)}
+main{max-width:1360px;margin:0 auto;padding:18px}
+.warn{background:var(--redbg);color:var(--red);padding:12px 20px;font-weight:600}
+.note{background:#fdf3da;padding:10px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+[hidden]{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.sale{display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:18px;align-items:start}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+input,select,textarea{border:1px solid #c9b3b0;border-radius:7px;padding:9px 11px;background:#fff;width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.btn{background:var(--main2);border:0;border-radius:7px;padding:10px 15px;font-weight:600;cursor:pointer;color:var(--main);white-space:nowrap}
+.btn:hover{background:#f6d0cb}.btn.p{background:var(--main);color:#fff}.btn.p:hover{background:#9d1a13}
+.btn.d{background:#e9e6e5;color:#3d3534}.btn.d:hover{background:#d9d4d3}.btn.s{padding:6px 10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+#q{font-size:19px;padding:13px;flex:1;min-width:200px;width:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-top:14px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;min-height:92px;overflow-wrap:anywhere}
+.tile:hover{border-color:var(--main)}
+.tile b{font-size:18px;color:var(--main)}.tile small,.soft{color:var(--soft)}.low{color:var(--red)!important;font-weight:600}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .nm{font-weight:600;overflow-wrap:anywhere}.line .row{flex-wrap:nowrap;gap:6px}
+.line input{padding:6px;text-align:center;width:66px}.line input.pr{width:88px}
+.qb{width:34px;height:36px;border:0;border-radius:7px;background:var(--main2);font-weight:700;cursor:pointer;color:var(--main)}
+.total{font-size:34px;font-weight:700}
+.pay{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.pay .btn{padding:16px 2px;font-size:15px;white-space:normal;line-height:1.2}
+table{width:100%;border-collapse:collapse}th{text-align:left;color:var(--soft);font-size:14px;font-weight:600}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}.r{text-align:right}td.r{white-space:nowrap}
+.scroll{overflow-x:auto;margin-top:12px}.void td{color:#a39593;text-decoration:line-through}.void td:last-child{text-decoration:none}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.sum div{padding:13px 15px}.sum span{display:block;color:var(--soft);font-size:14px}.sum b{font-size:22px}
+.sum .k{background:var(--main)}.sum .k *{color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{border:1px solid #c9b3b0;background:#fff;border-radius:7px;padding:9px 14px;cursor:pointer;font-weight:600}.chip.on{background:var(--main);color:#fff;border-color:var(--main)}.chip.dolu{background:#fdf3da;border-color:var(--sun)}.chip.dolu.on{background:var(--main);color:#fff}.chip small{display:block;font-weight:400}
+.msr{margin-bottom:12px}.msr>b{display:block;font-size:17px;margin-bottom:6px}.msr .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;margin:0}.msr .chip{min-height:76px;font-size:22px;line-height:1.2;padding:8px}.msr .chip.on:not(.dolu){background:#fff;color:inherit;border-color:#c9b3b0}.msr .chip.dolu,.msr .chip.dolu.on{background:var(--main);color:#fff;border-color:var(--main)}.msr small{font-size:15px;margin-top:2px}fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:700;margin-bottom:6px}.op{display:inline-flex;align-items:center;gap:8px;border:1px solid #c9b3b0;border-radius:7px;padding:10px 13px;margin:0 6px 6px 0;font-size:16px;font-weight:400;cursor:pointer}.op input{width:19px;height:19px;margin:0}.op:has(:checked){background:var(--main2);border-color:var(--main)}
+.empty{padding:28px 10px;color:var(--soft);text-align:center}
+dialog{border:0;border-radius:12px;padding:22px;width:min(520px,94vw);color:var(--ink)}dialog::backdrop{background:#2b1110a0}
+dialog h2,.card h2{margin:0 0 12px;font-size:20px}label{display:block;margin-bottom:11px;font-weight:600;font-size:14px}label input,label select,label textarea{margin-top:4px;font-weight:400;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:9px;display:none;z-index:9;max-width:92vw}
+#fis{display:none}
+.lines{max-height:max(130px,calc(100vh - 350px));overflow-y:auto}dialog form>.row:last-child{position:sticky;bottom:-22px;background:#fff;padding:12px 0 22px;margin-bottom:-22px}
+@media(min-width:981px) and (max-width:1250px){main{padding:10px}.sale{grid-template-columns:minmax(0,1fr) 390px;gap:12px}.chips{gap:6px;margin-top:8px}.chip{padding:6px 9px;font-size:15px;line-height:1.25}.tiles{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:7px;margin-top:9px}.tile{padding:9px;min-height:78px;font-size:15px;line-height:1.3}#q{padding:9px;font-size:17px}.line input{width:52px}.line input.pr{width:78px}header h1{font-size:17px;margin:8px 0}nav button{padding:9px 9px 6px;font-size:15px}.note{padding:5px 14px}.card{padding:12px}.total{font-size:28px}.pay .btn{padding:12px 2px}}
+@media(max-width:980px){.sale{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){main{padding:10px}header{padding:0 10px}nav button{padding:10px 9px 7px;font-size:15px}.two{grid-template-columns:1fr}}
+@media(pointer:coarse){.qb{width:42px;height:42px}.btn.s{padding:10px 12px}.chip{min-height:44px}}
+.gunb{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin:18px 0 0;padding:10px 12px;background:var(--main2);border-radius:8px}.gunb b:first-child{font-size:18px;flex:1;min-width:170px}
+@media print{body>*:not(#fis){display:none!important}body{background:#fff}#fis{display:block;width:72mm;font-size:12px;color:#000}#fis td{padding:2px 0;border:0}#fis h3{text-align:center;margin:0 0 4px}#fis p{margin:4px 0;text-align:center}@page{margin:4mm}}
+</style>
+</head>
+<body>
+<div id="warn" class="warn" hidden></div>
+<header><h1 id="ad"></h1><nav id="nav"></nav></header>
+<div id="note" class="note" hidden></div>
+<main id="app"></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div><div id="fis"></div>
+<input type="file" id="file" accept=".json" hidden>
+<script>
+"use strict";
+const KEY='dukkan-sistemi-v1',$=s=>document.querySelector(s);
+const bos=()=>({ad:'Dükkânım',no:1,urun:[],musteri:[],satis:[],tahsilat:[],gider:[],acilis:{},sepet:[],indirim:0,sonYedek:0,masa:'',acik:{},masaSay:22});
+let db=bos(),tab='satis',gun=bugun(),ara='',kat='',masaSec=true,hazir=false,sf='',sara='',sadet=200,saglam=true;
+function uyar(t){const w=$('#warn');w.textContent=t;w.hidden=!t}
+const APP=window.Tablet,DOK=matchMedia('(pointer:coarse)').matches;
+function yukle(){try{const t=APP?APP.oku():localStorage.getItem(KEY);db=t?Object.assign(bos(),JSON.parse(t)):bos()}catch(e){saglam=false;uyar('Kayıtlar okunamadı. Dosyayı bilgisayarda Chrome veya Edge ile açın.')}}
+function kaydet(){try{if(APP){if(!APP.yaz(JSON.stringify(db)))throw 1}else localStorage.setItem(KEY,JSON.stringify(db));if(!saglam){saglam=true;uyar('')}return true}catch(e){saglam=false;uyar('DİKKAT: Son işlem kaydedilemedi! Hemen Yedek sekmesinden yedek indirin.');return false}}
+/* Hazır menü: [kategori, ad, fiyat, tek seçim, ekstralar] */
+const ET='Ekstra Tavuk: Ekstra Tavuk 25 Gr. +40 / Ekstra Tavuk 50 Gr. +70',PE='Peynir: Ekstra Cheddar +50 / Ekstra Kaşar +50',IC='İçecek: Küçük Ayran / Pepsi Pet (25 cl) / Büyük Ayran +5 / Pepsi (33 cl) +40 / Pepsi Zero (33 cl) +40 / Tropicana (33 cl) +40 / Lipton Ice Tea (33 cl) +40 / 7UP (33 cl) +40',Y=(...a)=>a.join('\n');
+const MENU_SURUM=4,MENU=[
+['Burrito Menüler','May Burrito Klasik',445,'',Y('Klasik Burrito: Patates / Kırmızı Lahana / Sarımsaklı Mayonez Sos / Hatay Sos / Turşu / Mısır / Iceberg Marul / Domates',ET,'Menü: Büyük Ayran +20 / Pepsi (33 cl) +65 / Pepsi Zero Sugar (33 cl) +65 / Tropicana (33 cl) +65 / Lipton Ice Tea (33 cl) +65 / 7UP (33 cl) +65 / Yedigün (33 cl) +65',PE)],
+['Burrito Menüler','May Burrito Pilavlı',465],['Burrito Menüler','May Burrito Cheddarlı',465],
+['1 Kişilik Menüler','Çocuk Menüsü',375],['1 Kişilik Menüler','Medium Öğrenci Menüsü',235,IC,Y(ET,PE)],['1 Kişilik Menüler','Large Öğrenci Menüsü',275],
+['Tavuk Dönerler','Tavuk Döner Medium Dürüm',230,'',Y('Çıkarılacak: Özel Sos / Patates / Sarımsaklı Mayonez Sos / Turşu',ET,PE)],
+...[['Tavuk Döner Large Dürüm (45 cm)',270],['Tavuk Döner XLarge Dürüm (45 cm)',330],['İskender (Tavuk Dönerden) (100 gr)',320],['Pilav Üstü Tavuk Döner (100 gr)',310],['Tavuk Döner Beyti (100 gr)',320],['Tavuk Döner (100 gr)',290],['Tombik Ekmek Arası Tavuk Döner',190],['Tavuk Döner (250 gr)',325],['Tavuk Döner (500 gr)',590],['25 gr Ekstra Tavuk',40],['50 gr Ekstra Tavuk',70],['Maypide Tavuk',230]].map(x=>['Tavuk Dönerler',...x]),
+...[['Et Döner Medium Dürüm',350],['Et Döner Large Dürüm (45 cm)',430],['Et Döner XLarge Dürüm (45 cm)',490],['İskender (Et Dönerden) (100 gr)',485],['Pilav Üstü Et Döner (100 gr)',450],['Et Döner Beyti (100 gr)',485],['Et Döner (100 gr)',425],['Tombik Ekmek Arası Et Döner',275],['Et Döner (250 gr)',775],['Et Döner (500 gr)',1450],['25 gr Ekstra Et',75],['50 gr Ekstra Et',120],['Maypide Et',350]].map(x=>['Et Dönerler',...x]),
+...[['Külah Patates Kızartması',90],["2'li Külah Patates Kızartması",150],['Ekstra Lavaş',25],['Cin Biberi',10],['Soğan Halkası (5 Adet)',60],['Soğan Halkası (8 Adet)',80],['Atıştırmalık Tabak',210],['Fiyat Farkı',0],['Mozerella Stick (2 Adet)',60],['Mozerella Stick (4 Adet)',100],["Mac'n Cheese Topları (2 Adet)",60],["Mac'n Cheese Topları (4 Adet)",110],['Kumpir Topları (2 Adet)',65],['Kumpir Topları (4 Adet)',110],['Silindir Kroket (5 Adet)',70],['Silindir Kroket (8 Adet)',115],['Ekstra Cheddar',50],['Ekstra Kaşar',50],['Ekstra Ücret',0],['Poşet',1]].map(x=>['Ekstralar',...x]),
+['May Tako',"Doritos'lu Maytako (Tavuk)",165,'',Y('Çıkarılacak: Acılı Sarımsaklı Mayonez Sos / Turşu / Doritos','Menü: Patates Kızartması + Küçük Ayran +95 / Patates Kızartması + Pepsi Pet (25 cl) +95 / Patates Kızartması + Büyük Ayran +100 / Patates Kızartması + Kutu İçecek +135',ET,PE)],
+...[["Doritos'lu Maytako (Tavuk) 2 Adet",0],["Doritos'lu Maytako Parti (Tavuk)",820],["Doritos'lu Maytako (Et)",270],["Doritos'lu Maytako (Et) 2 Adet",485],["Doritos'lu Maytako Parti (Et)",1175],["Doritos'lu Maytako Combo",390]].map(x=>['May Tako',...x]),
+...[['Pepsi (33 cl)',95],['Pepsi Zero (33 cl)',95],['Pepsi (Cam Şişe)',95],['Yedigün (33 cl)',95],['7UP (33 cl)',95],['Tropicana (33 cl)',95],['Lipton Ice Tea (33 cl)',95],['Şalgam Suyu (33 cl)',60],['Büyük Ayran',50],['Küçük Ayran',45],['Meyveli Soda (20 cl)',50],['Soda (20 cl)',45],['İçecek Farkı',0],['Su (50 cl)',25],['Pepsi (1 L)',125],['Pepsi Zero (1 L)',125],['Yedigün (1 L)',125],['Ayran (1 L)',115]].map(x=>['İçecekler',...x]),
+...[['Tavuk Döner Burger',230],['Tenders Burger',230],['Et Döner Burger',350]].map(x=>['Burgerler',...x]),
+['Kampanyalar','Avantajlı Menü',495],['Kampanyalar','Tavuk Döner Burger Menü',215,IC,Y('Burger: Domates / Mayonez / Iceberg Marul / Meat Sos / Turşu',ET)],['Kampanyalar','Medium Tavuk Döner Dürüm Menü',215],['Kampanyalar','Klasik Burrito Menü',395]];
+function menuYukle(){if((db.menuSurum||0)>=MENU_SURUM)return;MENU.forEach(([k,ad,f,t,c])=>{const sec=[...secOku(t,false),...secOku(c,true)],u=db.urun.find(x=>kucuk(x.ad)===kucuk(ad));if(!u)db.urun.push({id:id(),satildi:0,birim:'adet',barkod:'',alis:null,stok:null,kritik:null,ad,kat:k,fiyat:(f||0)*100,sec});else if(!u.elle&&!(u.sec?.length&&!sec.length))u.sec=sec});if(db.masaSay===12)db.masaSay=22;db.menuSurum=MENU_SURUM;if(db.ad==='Dükkânım')db.ad='Maydonoz Döner Kuzeykent'}
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const tl=k=>(k/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' ₺';
+const yaz=k=>k==null?'':(k/100).toFixed(2).replace('.',',');
+const mik=n=>n==null?'':String(+n.toFixed(3)).replace('.',',');
+function kurus(s){s=String(s??'').replace(/[₺\s]|TL/gi,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');const n=Number(s);return isFinite(n)&&n>=0?Math.round(n*100):NaN}
+function sayi(s){s=String(s??'').trim();if(!s)return null;const n=Number(s.replace(',','.'));return isFinite(n)?+n.toFixed(3):NaN}
+function gunu(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function bugun(){return gunu(Date.now())}
+const saat=t=>new Date(t).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}),tarih=t=>new Date(t).toLocaleDateString('tr-TR');
+const kucuk=s=>String(s).toLocaleLowerCase('tr-TR');
+let tt;function mesaj(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',3200)}
+const satirTop=l=>Math.round(l.fiyat*l.miktar);
+const araTop=()=>db.sepet.reduce((a,l)=>a+satirTop(l),0);
+const genel=()=>Math.max(0,araTop()-db.indirim);
+const borc=m=>db.satis.reduce((a,s)=>a+(s.musteri===m&&!s.iptal?s.toplam:0),0)-db.tahsilat.reduce((a,s)=>a+(s.musteri===m?s.tutar:0),0);
+const mus=i=>db.musteri.find(m=>m.id===i);
+const SEK={satis:'Satış',gecmis:'Siparişler',urun:'Menü',veresiye:'Veresiye',gider:'Giderler',rapor:'Gün Sonu',yedek:'Yedek ve Ayarlar'};
+function ciz(){
+ $('#ad').textContent=db.ad;if(hazir)$('#ad').insertAdjacentHTML('beforeend',' <small style="font-weight:400;font-size:12px">İnternetsiz hazır</small>');document.title=db.ad;
+ $('#nav').innerHTML=Object.entries(SEK).map(([k,v])=>`<button data-a="tab" data-i="${k}" class="${k===tab?'on':''}">${v}</button>`).join('');
+ const n=$('#note'),veri=db.satis.length||db.urun.length;n.hidden=tab==='satis'||!(veri&&Date.now()-db.sonYedek>432e5);
+ n.innerHTML='<span>Son 12 saatte yedek alınmadı.</span><button class="btn s" data-a="yedekAl">Yedek İndir</button>';
+ $('#app').innerHTML=EKRAN[tab]();if(tab==='satis'&&!masaSec){karolar();const L=$('.lines');L.scrollTop=L.scrollHeight;if(!DOK)$('#q').focus()}
+}
+const EKRAN={
+satis(){if(masaSec)return masalar();return `<div class="sale"><section><div class="row"><button class="btn p" data-a="masalarAc">← Masalar</button><input id="q" autocomplete="off" placeholder="Menüde ara veya barkod okutun" aria-label="Ürün ara"><button class="btn" data-a="serbest">Serbest Tutar</button></div>${kats().length?`<div class="chips">${['',...kats()].map(k=>`<button class="chip ${k===kat?'on':''}" data-a="kat" data-i="${esc(k)}">${esc(k||'Tümü')}</button>`).join('')}</div>`:''}<div id="tiles"></div></section>
+<section class="card"><div class="row sp"><h2 style="margin:0">${esc(db.masa||'Al Götür')}</h2>${db.sepet.length?'<button class="btn d s" data-a="bosalt">Boşalt</button>':''}</div>${db.sepet.length?`<div class="row" style="margin-top:8px"><button class="btn s" data-a="mutfak">Mutfağa Yazdır</button><button class="btn s" data-a="adisyon">Hesap Yazdır</button>${db.masaSay?'<button class="btn s" data-a="tasi">Masaya Taşı</button>':''}</div>`:''}
+<div class="lines">${db.sepet.map((l,i)=>`<div class="line"><span class="nm">${esc(l.ad)}</span><b>${tl(satirTop(l))}</b><div class="row"><button class="qb" data-a="az" data-i="${i}" aria-label="Azalt">−</button><input data-c="miktar" data-i="${i}" value="${mik(l.miktar)}" inputmode="decimal" aria-label="Miktar"><button class="qb" data-a="cok" data-i="${i}" aria-label="Artır">+</button><span class="soft">${l.birim==='adet'?'':esc(l.birim)} ×</span><input class="pr" data-c="fiyat" data-i="${i}" value="${yaz(l.fiyat)}" inputmode="decimal" aria-label="Birim fiyat"></div><div class="row"><button class="btn s" data-a="notYaz" data-i="${i}">Not</button><button class="btn d s" data-a="sil" data-i="${i}">Sil</button></div></div>`).join('')||'<p class="empty">Sipariş boş. Menüden ürüne dokunun.</p>'}</div>
+<div class="row sp" style="margin-top:12px"><span>İndirim (₺)</span><input data-c="indirim" value="${db.indirim?yaz(db.indirim):''}" placeholder="0,00" inputmode="decimal" style="width:120px;text-align:right" aria-label="İndirim"></div>
+<div class="row sp" style="margin-top:8px"><span>Toplam</span><span class="total" id="toplam">${tl(genel())}</span></div>
+<div class="pay">${[['nakit','Nakit'],['kart','Kart'],['parcali','Nakit + Kart'],['veresiye','Veresiye']].map(([k,v])=>`<button class="btn p" data-a="ode" data-i="${k}" ${db.sepet.length?'':'disabled'}>${v}</button>`).join('')}</div></section></div>`},
+urun(){const l=db.urun.filter(u=>kucuk(u.ad+' '+u.barkod+' '+(u.kat||'')).includes(kucuk(ara))).sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
+return `<div class="card"><div class="row"><button class="btn p" data-a="urunForm">Ürün Ekle</button><button class="btn" data-a="toplu">Excel'den Yapıştır</button><button class="btn" data-a="urunCsv">Listeyi İndir</button><input data-c="ara" value="${esc(ara)}" placeholder="Ürün ara, Enter'a basın" style="width:240px" aria-label="Ürün ara"></div>
+${l.length?`<div class="scroll"><table><tr><th>Ürün</th><th>Kategori</th><th>Seçenekler</th><th class="r">Alış</th><th class="r">Satış</th><th class="r">Stok</th><th></th></tr>${l.map(u=>`<tr><td>${esc(u.ad)}</td><td>${esc(u.kat)}</td><td>${esc((u.sec||[]).map(g=>g.ad).join(', '))}</td><td class="r">${u.alis==null?'–':tl(u.alis)}</td><td class="r">${tl(u.fiyat)}</td><td class="r ${azMi(u)?'low':''}">${u.stok==null?'Takip yok':mik(u.stok)+' '+u.birim}</td><td class="r"><button class="btn s" data-a="stokGir" data-i="${u.id}">Mal Girişi</button> <button class="btn s" data-a="urunForm" data-i="${u.id}">Düzenle</button></td></tr>`).join('')}</table></div>`:`<p class="empty">${ara?'Aramaya uyan ürün yok.':'Henüz ürün yok. İlk ürünü ekleyin veya Excel listenizi yapıştırın.'}</p>`}</div>`},
+veresiye(){const l=db.musteri.map(m=>({m,b:borc(m.id)})).sort((a,b)=>b.b-a.b);
+return `<div class="card"><div class="row sp"><button class="btn p" data-a="musForm">Müşteri Ekle</button><span>Toplam alacak: <b>${tl(l.reduce((a,x)=>a+Math.max(0,x.b),0))}</b></span></div>${l.length?`<div class="scroll"><table><tr><th>Müşteri</th><th>Telefon</th><th class="r">Borç</th><th></th></tr>${l.map(({m,b})=>`<tr><td>${esc(m.ad)}</td><td>${esc(m.tel)}</td><td class="r"><b>${tl(b)}</b></td><td class="r"><button class="btn s p" data-a="tahsil" data-i="${m.id}">Ödeme Al</button> <button class="btn s" data-a="borcEkle" data-i="${m.id}">Eski Borç Ekle</button> <button class="btn s" data-a="hesap" data-i="${m.id}">Hesap Dökümü</button></td></tr>`).join('')}</table></div>`:'<p class="empty">Veresiye müşterisi yok.</p>'}</div>`},
+gider(){const l=db.gider.filter(g=>gunu(g.t)===gun);
+return `<div class="card"><div class="row sp"><button class="btn p" data-a="giderForm">Gider Ekle</button>${gunSec()}</div>${l.length?`<div class="scroll"><table><tr><th>Saat</th><th>Açıklama</th><th>Ödeme</th><th class="r">Tutar</th><th></th></tr>${l.map(g=>`<tr><td>${saat(g.t)}</td><td>${esc(g.ad)}</td><td>${g.nakit?'Kasadan nakit':'Kart / banka'}</td><td class="r">${tl(g.tutar)}</td><td class="r"><button class="btn d s" data-a="giderSil" data-i="${g.id}">Sil</button></td></tr>`).join('')}</table></div>`:'<p class="empty">Bu gün için gider girilmedi.</p>'}</div>`},
+rapor(){const r=ozet(gun),k=(a,b,c='')=>`<div class="${c}"><span>${a}</span><b>${b}</b></div>`;
+return `<div class="row sp"><div class="row">${gunSec()}<button class="btn" data-a="acilis">Kasa Açılışı: ${tl(r.acilis)}</button></div><button class="btn" data-a="satisCsv">Tüm Satışları İndir</button></div>
+<div class="sum">${k('Kasada olması gereken nakit',tl(r.kasa),'k')+k('Toplam satış',tl(r.top))+k('Nakit satış',tl(r.nakit))+k('Kart satış',tl(r.kart))+k('Veresiye satış',tl(r.veresiye))+k('Nakit veresiye ödemesi',tl(r.tahN))+k('Kartla veresiye ödemesi',tl(r.tahK))+k('Gider',tl(r.gider))+k('Satış kârı',tl(r.kar))}</div>
+${r.eksik?'<p class="soft">Satış kârına, alış fiyatı girilmemiş ürünler dahil değildir.</p>':''}
+<div class="card"><h2>Satışlar (${r.l.filter(s=>!s.iptal).length})</h2>${r.l.length?`<div class="scroll"><table><tr><th>No</th><th>Saat</th><th>Ürünler</th><th>Ödeme</th><th class="r">Tutar</th><th></th></tr>${r.l.slice().reverse().map(s=>`<tr class="${s.iptal?'void':''}"><td>${s.no}</td><td>${saat(s.t)}${s.masa?'<br><small class="soft">'+esc(s.masa)+'</small>':''}</td><td>${esc(s.satir.map(x=>mik(x.miktar)+' '+x.ad).join(', '))}</td><td>${ODE[s.odeme]}${s.odeme==='parcali'?' ('+tl(s.nakitPay)+' + '+tl(s.toplam-s.nakitPay)+')':''}${s.musteri?' · '+esc(mus(s.musteri)?.ad):''}</td><td class="r">${tl(s.toplam)}</td><td class="r">${s.iptal?'İptal edildi':`<button class="btn s" data-a="fis" data-i="${s.id}">Yazdır</button> <button class="btn d s" data-a="iptal" data-i="${s.id}">İptal Et</button>`}</td></tr>`).join('')}</table></div>`:'<p class="empty">Bu gün satış yok.</p>'}</div>`},
+gecmis(){const F=[['','Tümü'],['nakit','Nakit'],['kart','Kart'],['parcali','Nakit + Kart'],['veresiye','Veresiye'],['iptal','İptal Edilen']],q=kucuk(sara);
+const l=db.satis.filter(s=>s.odeme!=='devir'&&(!sf||(sf==='iptal'?s.iptal:!s.iptal&&s.odeme===sf))&&(!q||kucuk([s.no,s.masa||'Al Götür',mus(s.musteri)?.ad,...s.satir.map(x=>x.ad)].join(' ')).includes(q))).sort((a,b)=>b.t-a.t||b.no-a.no),g=[];
+l.slice(0,sadet).forEach(s=>{const k=gunu(s.t);if(g[g.length-1]?.k!==k)g.push({k,t:s.t,s:[]});g[g.length-1].s.push(s)});
+const top=k=>{let n=0,c=0,v=0;l.forEach(s=>{if(gunu(s.t)!==k||s.iptal)return;if(s.odeme==='nakit')n+=s.toplam;else if(s.odeme==='kart')c+=s.toplam;else if(s.odeme==='parcali'){n+=s.nakitPay;c+=s.toplam-s.nakitPay}else v+=s.toplam});return `<span>Nakit <b>${tl(n)}</b></span><span>Kart <b>${tl(c)}</b></span>${v?`<span>Veresiye <b>${tl(v)}</b></span>`:''}<span>Toplam <b>${tl(n+c+v)}</b></span>`};
+return `<div class="card"><div class="row"><input data-c="sara" value="${esc(sara)}" placeholder="Masa, ürün veya sipariş no ara" style="width:300px" aria-label="Sipariş ara"><span class="soft">${l.length} sipariş</span></div><div class="chips">${F.map(([k,v])=>`<button class="chip ${k===sf?'on':''}" data-a="sfiltre" data-i="${k}">${v}</button>`).join('')}</div>
+${g.map(x=>`<div class="gunb"><b>${new Date(x.t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'})}</b>${top(x.k)}</div><div class="scroll" style="margin-top:4px"><table><tr><th>No</th><th>Saat</th><th>Masa</th><th>Ürünler</th><th>Ödeme</th><th class="r">Tutar</th><th></th></tr>${x.s.map(s=>`<tr class="${s.iptal?'void':''}"><td><b>${s.no}</b></td><td>${saat(s.t)}</td><td>${esc(s.masa||'Al Götür')}</td><td>${s.satir.map(y=>esc(mik(y.miktar)+' × '+y.ad)).join('<br>')}</td><td>${ODE[s.odeme]}${s.odeme==='parcali'?'<br><small>'+tl(s.nakitPay)+' + '+tl(s.toplam-s.nakitPay)+'</small>':''}${s.musteri?'<br><small>'+esc(mus(s.musteri)?.ad)+'</small>':''}</td><td class="r"><b>${tl(s.toplam)}</b></td><td class="r">${s.iptal?'İptal edildi':`<button class="btn s" data-a="fis" data-i="${s.id}">Yazdır</button> <button class="btn d s" data-a="iptal" data-i="${s.id}">İptal Et</button>`}</td></tr>`).join('')}</table></div>`).join('')||`<p class="empty">${sf||sara?'Bu aramaya uyan sipariş yok.':'Henüz ödemesi alınmış sipariş yok.'}</p>`}
+${l.length>sadet?'<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-a="dahaCok">Daha Eskileri Göster</button></div>':''}</div>`},
+yedek(){return `<div class="card" style="max-width:720px"><h2>Yedek ve Ayarlar</h2><p>${APP||IOS?'Kayıtlar yalnızca bu tablette durur. Uygulamayı ana ekrandan silerseniz kayıtlar da silinir. Her akşam yedek alın.':'Kayıtlar yalnızca bu bilgisayarda, bu tarayıcıda durur. Her akşam yedek indirip USB belleğe kopyalayın. Tarayıcı geçmişini "site verileri" ile birlikte silerseniz kayıtlar da silinir.'}</p><p>Son yedek: <b>${db.sonYedek?tarih(db.sonYedek)+' '+saat(db.sonYedek):'Henüz alınmadı'}</b></p><div class="row"><button class="btn p" data-a="yedekAl">Yedek İndir</button><button class="btn" data-a="yedekYukle">Yedekten Geri Yükle</button><button class="btn" data-a="adForm">Dükkân Adını Değiştir</button><button class="btn" data-a="masaForm">Masa Sayısı</button></div></div>`}};
+const kats=()=>[...new Set(db.urun.map(u=>u.kat).filter(Boolean))].sort((a,b)=>katS(a)-katS(b)||a.localeCompare(b,'tr'));
+const katS=k=>{const i=MENU.findIndex(m=>m[0]===k);return i<0?999:i};
+const acikTop=o=>Math.max(0,o.sepet.reduce((a,l)=>a+satirTop(l),0)-o.indirim);
+function masalar(){const a=['',...Array.from({length:db.masaSay},(_,i)=>'Masa '+(i+1)),'Paket 1','Paket 2','Paket 3'];Object.keys(db.acik).concat(db.masa).forEach(k=>{if(!a.includes(k))a.push(k)});
+ const d=k=>{const o=k===db.masa?db:db.acik[k],v=o&&o.sepet.length,m=/^Masa (\d+)$/.exec(k);return `<button class="chip ${m?'no':''} ${k===db.masa?'on':''} ${v?'dolu':''}" data-a="masa" data-i="${esc(k)}" aria-label="${esc(k||'Al Götür')}">${m?m[1]:esc(k||'Al Götür')}<small>${v?tl(acikTop(o)).replace(',00',''):'Boş'}</small></button>`},n=k=>+(/^Masa (\d+)$/.exec(k)||[])[1]||0,sr=(b,l)=>l.length?`<div class="msr"><b>${b}</b><div class="chips">${l.map(d).join('')}</div></div>`:'';
+ return `<div class="masalar">${sr('Alan 1',a.filter(k=>n(k)>0&&n(k)<13))}${sr('Üst Kat',a.filter(k=>n(k)>12))}${sr('Diğer',a.filter(k=>!n(k)))}</div>`}
+/* "Boy: Küçük / Orta +20" satırlarını okur */
+function secOku(t,coklu){const r=[];for(const s of (t||'').split(/\r?\n/)){if(!s.trim())continue;const i=s.indexOf(':');if(i<1)return null;const g={ad:s.slice(0,i).trim(),coklu,s:[]};for(const p of s.slice(i+1).split('/')){if(!p.trim())continue;const m=p.trim().match(/^(.*?)(?:\s*([+-])\s*([\d.,]+)\s*(?:₺|TL)?)?$/i),f=m[3]?kurus(m[3]):0;if(!m[1].trim()||Number.isNaN(f))return null;g.s.push({ad:m[1].trim(),fark:m[2]==='-'?-f:f})}if(!g.s.length)return null;r.push(g)}return r}
+const farkYaz=f=>f?' '+(f>0?'+':'-')+yaz(Math.abs(f)).replace(/,00$/,''):'';
+const secYaz=(u,c)=>(u.sec||[]).filter(g=>g.coklu===c).map(g=>g.ad+': '+g.s.map(x=>x.ad+farkYaz(x.fark)).join(' / ')).join('\n');
+const ODE={parcali:'Nakit + Kart',nakit:'Nakit',kart:'Kart',veresiye:'Veresiye',devir:'Eski borç'};
+const gunSec=()=>`<input type="date" data-c="gun" value="${gun}" style="width:170px" aria-label="Gün">`;
+const azMi=u=>u.stok!=null&&u.stok<=(u.kritik??0);
+function ozet(g){const l=db.satis.filter(s=>gunu(s.t)===g&&s.odeme!=='devir'),a=l.filter(s=>!s.iptal),t=k=>a.reduce((x,s)=>x+(s.odeme===k?s.toplam:s.odeme==='parcali'?(k==='nakit'?s.nakitPay:k==='kart'?s.toplam-s.nakitPay:0):0),0),th=db.tahsilat.filter(x=>gunu(x.t)===g),gi=db.gider.filter(x=>gunu(x.t)===g),top=x=>x.reduce((p,q)=>p+q.tutar,0);
+ let kar=0,eksik=false;a.forEach(s=>{const br=s.satir.reduce((p,x)=>p+satirTop(x),0);s.satir.forEach(x=>{if(x.alis==null){eksik=true;return}const pay=br?satirTop(x)*s.toplam/br:0;kar+=pay-x.alis*x.miktar})});
+ const r={l,eksik,kar:Math.round(kar),nakit:t('nakit'),kart:t('kart'),veresiye:t('veresiye'),tahN:top(th.filter(x=>x.nakit)),tahK:top(th.filter(x=>!x.nakit)),gider:top(gi),acilis:db.acilis[g]||0};
+ r.top=r.nakit+r.kart+r.veresiye;r.kasa=r.acilis+r.nakit+r.tahN-top(gi.filter(x=>x.nakit));return r}
+function karolar(){const q=kucuk($('#q').value.trim()),l=db.urun.filter(u=>q?kucuk(u.ad).includes(q)||u.barkod.includes(q):!kat||u.kat===kat).sort((a,b)=>katS(a.kat)-katS(b.kat)).slice(0,300);
+ $('#tiles').innerHTML=l.length?`<div class="tiles">${l.map(u=>`<button class="tile" data-a="ekle" data-i="${u.id}"><span>${esc(u.ad)}</span><span><b>${u.fiyat?tl(u.fiyat):'Tutar Yaz'}</b><br><small class="${azMi(u)?'low':''}">${u.stok==null?'':'Stok: '+mik(u.stok)+' '+u.birim}</small></span></button>`).join('')}</div>`:`<div class="empty"><p>${q?'Bu ürün kayıtlı değil.':'Ürün eklemeden de "Serbest Tutar" ile satış yapabilirsiniz.'}</p><button class="btn p" data-a="urunForm" data-q="1">Ürün Ekle</button></div>`}
+function sepeteEkle(u){if(!u.fiyat)return A.serbest(0,0,u.ad);if(u.sec?.length)return secenekSor(u);ekleSatir(u,u.ad,u.fiyat,1)}
+function ekleSatir(u,ad,fiyat,n){const v=db.sepet.find(l=>l.urun===u.id&&l.ad===ad&&l.fiyat===fiyat);if(v)v.miktar=+(v.miktar+n).toFixed(3);else db.sepet.push({urun:u.id,ad,birim:u.birim,fiyat,alis:u.alis,miktar:n});
+ const m=db.sepet.reduce((a,l)=>a+(l.urun===u.id?l.miktar:0),0);kaydet();ciz();if(u.stok!=null&&m>u.stok)mesaj('Stokta görünen miktar aşıldı: '+u.ad)}
+function secenekSor(u){pencere(u.ad,u.sec.map((g,i)=>`<fieldset><legend>${esc(g.ad)}</legend>${g.s.map((x,k)=>`<label class="op"><input type="${g.coklu?'checkbox':'radio'}" name="g${i}" value="${k}" ${!g.coklu&&!k?'checked':''}>${esc(x.ad)}${x.fark?' <b>'+(x.fark>0?'+':'−')+tl(Math.abs(x.fark))+'</b>':''}</label>`).join('')}</fieldset>`).join('')+'<div class="two">'+alan('Miktar','n','1','inputmode="decimal"')+alan('Not (isteğe bağlı)','not')+'</div><p class="total" id="sf" style="font-size:24px;margin:0"></p>','Siparişe Ekle',v=>{const n=sayi(v.n);if(!(n>0))return 'Geçerli bir miktar yazın.';const {f,a}=hes();if(f<0)return 'Fiyat sıfırın altına düşemez.';if(v.not.trim())a.push(v.not.trim());ekleSatir(u,u.ad+(a.length?' ('+a.join(', ')+')':''),f,n)});
+ const hes=()=>{let f=u.fiyat;const a=[];document.querySelectorAll('#dlg .op input:checked').forEach(e=>{const x=u.sec[e.name.slice(1)].s[e.value];f+=x.fark;const g=u.sec[e.name.slice(1)];a.push(g.ad==='Çıkarılacak'?'ÇIKAR: '+x.ad:g.coklu&&g.s.every(y=>!y.fark)?g.ad+': '+x.ad:x.ad)});return{f,a}},g=()=>{$('#sf').textContent=tl(Math.round(hes().f*(sayi($('#dlg [name=n]').value)||0)))};$('#dlg form').oninput=g;g()}
+/* pencere: alanlar -> form, tamam(değerler) hata metni döndürürse açık kalır */
+function pencere(b,govde,dugme,tamam,tehlike){const d=$('#dlg');d.innerHTML=`<form><h2>${esc(b)}</h2>${govde}<p id="hata" class="low" role="alert"></p><div class="row" style="justify-content:flex-end"><button type="button" class="btn" data-a="kapat">${dugme?'Vazgeç':'Kapat'}</button>${dugme?`<button class="btn ${tehlike?'d':'p'}">${dugme}</button>`:''}</div></form>`;
+ d.querySelector('form').onsubmit=e=>{e.preventDefault();const h=tamam(Object.fromEntries(new FormData(e.target)));if(h)$('#hata').textContent=h;else if(!d.dataset.yeni)d.close();delete d.dataset.yeni};
+ if(!d.open)d.showModal();if(DOK)document.activeElement?.blur();const i=d.querySelector('input,select,textarea');if(i&&!DOK){i.focus();i.select?.()}}
+const alan=(e,n,v='',x='')=>`<label>${e}<input name="${n}" value="${esc(v)}" autocomplete="off" ${x}></label>`;
+const para='inputmode="decimal" placeholder="0,00"',nk=`<label>Ödeme<select name="nakit"><option value="1">Nakit</option><option value="">Kart / Banka</option></select></label>`;
+const bitir=t=>{const ok=kaydet();ciz();if(t&&ok)mesaj(t)};
+const zaman=()=>gun===bugun()?Date.now():new Date(gun+'T12:00').getTime();
+const yazdir=()=>APP?APP.yazdir():window.print();
+const IOS=/iPad|iPhone/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function indir(ad,ic,tip){if(APP)return APP.indir(ad,ic,tip);if(IOS){const f=new File([ic],ad,{type:tip==='application/json'?'text/plain':tip});if(navigator.canShare?.({files:[f]})){navigator.share({files:[f]}).then(()=>dosyaBitti(ad,true),()=>dosyaBitti(ad,false));return}}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ic],{type:tip}));a.download=ad;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+const csv=r=>'\ufeff'+r.map(s=>s.map(x=>{x=String(x??'');if(/^[=+\-@]/.test(x)&&!/^-?[\d,.]+$/.test(x))x="'"+x;return '"'+x.replace(/"/g,'""')+'"'}).join(';')).join('\r\n');
+function sat(odeme,musteri,nakitPay){const br=araTop(),top=genel();db.sepet.forEach(l=>{const u=db.urun.find(x=>x.id===l.urun);if(u){if(u.stok!=null)u.stok=+(u.stok-l.miktar).toFixed(3);u.satildi=(u.satildi||0)+1}});
+ const s={id:id(),no:db.no++,t:Date.now(),satir:db.sepet,indirim:br-top,toplam:top,odeme,musteri,nakitPay,masa:db.masa};db.satis.push(s);delete db.acik[db.masa];db.sepet=[];db.indirim=0;gun=bugun();masaSec=true;bitir('Satış kaydedildi: '+tl(top));return s}
+const A={
+kat(i){kat=i;ciz()},
+notYaz(i){const l=db.sepet[i];l.asil??=l.ad;pencere('Not: '+l.asil,alan('Not','n',l.notu||'','placeholder="Soğansız, az pişmiş"'),'Notu Kaydet',v=>{l.notu=v.n.trim();l.ad=l.asil+(l.notu?' – '+l.notu:'');bitir()})},
+masalarAc(){masaSec=true;ciz()},
+masa(i){masaSec=false;kat='';if(i===db.masa)return ciz();if(db.sepet.length)db.acik[db.masa]={sepet:db.sepet,indirim:db.indirim};else delete db.acik[db.masa];const o=db.acik[i]||{sepet:[],indirim:0};delete db.acik[i];db.masa=i;db.sepet=o.sepet;db.indirim=o.indirim;bitir()},
+tasi(){const l=Array.from({length:db.masaSay},(_,i)=>'Masa '+(i+1)).filter(k=>k!==db.masa&&!db.acik[k]);if(!l.length)return mesaj('Boş masa yok.');pencere('Siparişi taşı',`<label>Boş masa<select name="m">${l.map(k=>`<option>${k}</option>`).join('')}</select></label>`,'Taşı',v=>{db.masa=v.m;bitir('Sipariş taşındı: '+v.m)})},
+mutfak(){const l=db.sepet.filter(x=>x.miktar>(x.giden||0));if(!l.length)return mesaj('Mutfağa gidecek yeni ürün yok.');$('#fis').innerHTML=`<h3 style="font-size:18px">${esc(db.masa||'Al Götür')}</h3><p>${saat(Date.now())}</p><table style="font-size:15px">${l.map(x=>`<tr><td><b>${mik(+(x.miktar-(x.giden||0)).toFixed(3))}</b> ${esc(x.birim==='adet'?'×':x.birim)} ${esc(x.ad)}</td></tr>`).join('')}</table>`;l.forEach(x=>x.giden=x.miktar);kaydet();yazdir()},
+adisyon(){fisYaz({t:Date.now(),satir:db.sepet,indirim:araTop()-genel(),toplam:genel(),masa:db.masa})},
+masaForm(){pencere('Masa Sayısı',alan('Kaç masa var? (Masa kullanmıyorsanız 0)','n',db.masaSay,'inputmode="numeric"'),'Kaydet',v=>{const n=Number(v.n);if(!v.n.trim()||!Number.isInteger(n)||n<0||n>200)return '0 ile 200 arasında bir sayı yazın.';if(!n&&(db.masa||Object.keys(db.acik).length))return 'Önce açık masaları kapatın.';db.masaSay=n;bitir('Masa sayısı kaydedildi.')})},
+sfiltre(i){sf=i;sadet=200;ciz()},dahaCok(){sadet+=200;ciz()},
+tab(i){tab=i;sf='';sara='';sadet=200;masaSec=true;ara='';ciz()},kapat(){$('#dlg').close()},
+ekle(i){sepeteEkle(db.urun.find(u=>u.id===i))},
+az(i){const l=db.sepet[i];if(l.miktar>1){l.miktar=+(l.miktar-1).toFixed(3);l.giden=Math.min(l.giden||0,l.miktar)}else db.sepet.splice(i,1);bitir()},
+cok(i){db.sepet[i].miktar=+(db.sepet[i].miktar+1).toFixed(3);bitir()},sil(i){db.sepet.splice(i,1);bitir()},
+bosalt(){pencere('Sipariş boşaltılsın mı?','','Boşalt',()=>{db.sepet=[];db.indirim=0;bitir()},1)},
+serbest(i,b,ad){pencere(ad||'Serbest Tutar',alan('Tutar (₺)','f','',para)+alan('Açıklama','ad',ad||'Diğer'),'Sepete Ekle',v=>{const f=kurus(v.f);if(!f)return 'Geçerli bir tutar yazın.';db.sepet.push({ad:v.ad.trim()||'Diğer',birim:'adet',fiyat:f,alis:null,miktar:1});bitir()})},
+ode(o){const t=genel();if(db.indirim>araTop())return mesaj('İndirim, sepet toplamından büyük olamaz.');
+ if(o==='kart')pencere('Kartla ödeme: '+tl(t),'<p>POS cihazında ödeme onaylandıysa satışı kaydedin.</p>','Satışı Kaydet',()=>{sat('kart')});
+ if(o==='nakit'){pencere('Nakit ödeme: '+tl(t),alan('Alınan para (isteğe bağlı)','a','',para)+'<p class="total" id="ustu" style="font-size:24px"></p>','Satışı Kaydet',v=>{const a=kurus(v.a);if(Number.isNaN(a))return 'Geçerli bir tutar yazın.';if(a!=null&&a<t)return 'Alınan para toplamdan az.';sat('nakit');if(a>t)mesaj('Para üstü: '+tl(a-t))});
+  $('#dlg input').oninput=e=>{const a=kurus(e.target.value);$('#ustu').textContent=a>=t?'Para üstü: '+tl(a-t):''}}
+ if(o==='parcali'){pencere('Nakit + Kart: '+tl(t),alan('Nakit ödenen (₺)','n','',para)+'<p class="total" id="ustu" style="font-size:24px"></p>','Satışı Kaydet',v=>{const n=kurus(v.n);if(!(n>0)||n>=t)return 'Nakit kısmı sıfırdan büyük, toplamdan küçük olmalı.';sat('parcali',undefined,n)});$('#dlg input').oninput=e=>{const n=kurus(e.target.value);$('#ustu').textContent=n>0&&n<t?'Kartla çekilecek: '+tl(t-n):''}}
+ if(o==='veresiye')pencere('Veresiye: '+tl(t),`<label>Kayıtlı müşteri<select name="m"><option value="">Yeni müşteri</option>${db.musteri.slice().sort((a,b)=>a.ad.localeCompare(b.ad,'tr')).map(m=>`<option value="${m.id}">${esc(m.ad)} (${tl(borc(m.id))})</option>`).join('')}</select></label>`+alan('Yeni müşteriyse adı','ad')+alan('Telefon','tel'),'Veresiye Yaz',v=>{let m=v.m;if(!m){if(!v.ad.trim())return 'Müşteri seçin veya adını yazın.';m=id();db.musteri.push({id:m,ad:v.ad.trim(),tel:v.tel.trim()})}else if(v.ad.trim())return 'Hem kayıtlı müşteri hem yeni ad girildi. Birini boş bırakın.';sat('veresiye',m)})},
+urunForm(i,el){const u=db.urun.find(x=>x.id===i)||{},q=el?.dataset.q?$('#q').value.trim():'',bk=/^\d{6,}$/.test(q);
+ pencere(i?'Ürünü Düzenle':'Ürün Ekle',alan('Ürün adı','ad',u.ad||(bk?'':q))+`<label>Kategori<input name="kat" list="kl" value="${esc(u.kat||(i?'':kat))}" placeholder="İçecekler, Tatlılar" autocomplete="off"></label><datalist id="kl">${kats().map(k=>`<option value="${esc(k)}">`).join('')}</datalist>`+alan('Barkod (isteğe bağlı)','barkod',u.barkod||(bk?q:''))+'<div class="two">'+alan('Satış fiyatı (₺)','fiyat',yaz(u.fiyat),para)+alan('Alış fiyatı (isteğe bağlı)','alis',yaz(u.alis),para)+alan('Stok (boşsa takip edilmez)','stok',mik(u.stok),'inputmode="decimal"')+alan('Bu miktara inince uyar','kritik',mik(u.kritik),'inputmode="decimal"')+`</div><label>Birim<select name="birim">${['adet','kg','metre','litre','paket'].map(b=>`<option ${b===u.birim?'selected':''}>${b}</option>`).join('')}</select></label><label>Seçenekler: biri seçilir<textarea name="s1" rows="2" placeholder="Boy: Küçük / Orta +20 / Büyük +35">${esc(secYaz(u,false))}</textarea></label><label>Ekstralar: birden fazla seçilebilir<textarea name="s2" rows="2" placeholder="Ekstra: Peynir +15 / Sos +10">${esc(secYaz(u,true))}</textarea></label>${i?`<button type="button" class="btn d s" data-a="urunSil" data-i="${i}">Ürünü Sil</button>`:''}`,'Kaydet',v=>{
+  const n={ad:v.ad.trim(),barkod:v.barkod.trim(),fiyat:kurus(v.fiyat),alis:kurus(v.alis),stok:sayi(v.stok),kritik:sayi(v.kritik),birim:v.birim,kat:v.kat.trim()},s1=secOku(v.s1,false),s2=secOku(v.s2,true);if(!s1||!s2)return 'Seçenekleri örnekteki gibi yazın. Örnek: Boy: Küçük / Orta +20';n.sec=[...s1,...s2];
+  if(!n.ad)return 'Ürün adını yazın.';if(n.fiyat==null||Number.isNaN(n.fiyat))return 'Geçerli bir satış fiyatı yazın.';if([n.alis,n.stok,n.kritik].some(Number.isNaN))return 'Alış fiyatı ve stok alanlarına yalnızca sayı yazın.';
+  if(n.barkod&&db.urun.some(x=>x.barkod===n.barkod&&x.id!==i))return 'Bu barkod başka bir üründe kayıtlı.';
+  if(i)Object.assign(u,n,{elle:true});else db.urun.push({id:id(),satildi:0,...n});bitir('Ürün kaydedildi.')})},
+urunSil(i){$('#dlg').close();const u=db.urun.find(x=>x.id===i);pencere(u.ad+' silinsin mi?','<p>Geçmiş satışlar silinmez.</p>','Ürünü Sil',()=>{db.urun=db.urun.filter(x=>x.id!==i);bitir('Ürün silindi.')},1)},
+stokGir(i){const u=db.urun.find(x=>x.id===i);pencere('Mal Girişi: '+u.ad,`<p>Şu anki stok: ${u.stok==null?'takip edilmiyor':mik(u.stok)+' '+u.birim}</p>`+alan('Gelen miktar','m','','inputmode="decimal"'),'Stoğa Ekle',v=>{const m=sayi(v.m);if(!m||m<0)return 'Gelen miktarı yazın.';u.stok=+((u.stok||0)+m).toFixed(3);bitir('Stok güncellendi.')})},
+toplu(){pencere("Excel'den Yapıştır",'<p>Excel\'de sütunları şu sırayla seçip kopyalayın: <b>Ürün adı, Satış fiyatı, Kategori, Stok, Barkod, Alış fiyatı.</b> İlk ikisi yeterlidir. Aynı barkod veya aynı ad varsa ürün güncellenir.</p><label>Liste<textarea name="t" rows="8"></textarea></label>','Ürünleri Ekle',v=>{let n=0,h=[];v.t.split(/\r?\n/).forEach((s,k)=>{if(!s.trim())return;const c=s.split(s.includes('\t')?'\t':';').map(x=>x.trim()),f=kurus(c[1]),st=sayi(c[3]),al=kurus(c[5]);if(!c[0]||f==null||[f,st,al].some(Number.isNaN)){if(k||n)h.push(k+1);else if(!/fiyat/i.test(s))h.push(1);return}
+  let u=(c[4]&&db.urun.find(x=>x.barkod===c[4]))||db.urun.find(x=>kucuk(x.ad)===kucuk(c[0])&&(!c[4]||!x.barkod));if(!u){u={id:id(),satildi:0,birim:'adet',barkod:'',alis:null,stok:null,kritik:null};db.urun.push(u)}
+  u.ad=c[0];u.fiyat=f;if(st!=null)u.stok=st;if(c[4])u.barkod=c[4];if(c[2])u.kat=c[2];if(al!=null)u.alis=al;n++});if(!n)return 'Okunabilen satır yok. Sütun sırasını kontrol edin.';bitir(n+' ürün işlendi.'+(h.length?' Okunamayan satırlar: '+h.join(', '):''))})},
+urunCsv(){indir('Urun Listesi '+bugun()+'.csv',csv([['Ürün','Satış fiyatı','Kategori','Stok','Barkod','Alış fiyatı','Birim'],...db.urun.map(u=>[u.ad,yaz(u.fiyat),u.kat,mik(u.stok),u.barkod,yaz(u.alis),u.birim])]),'text/csv')},
+musForm(){pencere('Müşteri Ekle',alan('Ad soyad','ad')+alan('Telefon','tel')+alan('Defterdeki eski borcu (varsa)','b','',para),'Kaydet',v=>{const b=kurus(v.b);if(!v.ad.trim())return 'Müşteri adını yazın.';if(Number.isNaN(b))return 'Geçerli bir tutar yazın.';const m=id();db.musteri.push({id:m,ad:v.ad.trim(),tel:v.tel.trim()});if(b)devir(m,b);bitir('Müşteri kaydedildi.')})},
+borcEkle(i){pencere('Eski borç: '+mus(i).ad,alan('Tutar (₺)','b','',para),'Borca Ekle',v=>{const b=kurus(v.b);if(!b)return 'Geçerli bir tutar yazın.';devir(i,b);bitir('Borç eklendi.')})},
+tahsil(i){const b=borc(i);pencere('Ödeme al: '+mus(i).ad,`<p>Borç: <b>${tl(b)}</b></p>`+alan('Alınan tutar (₺)','t',b>0?yaz(b):'',para)+nk,'Ödemeyi Kaydet',v=>{const t=kurus(v.t);if(!t)return 'Geçerli bir tutar yazın.';if(t>b)return 'Tutar borçtan fazla olamaz.';db.tahsilat.push({id:id(),t:Date.now(),musteri:i,tutar:t,nakit:!!v.nakit});bitir('Ödeme alındı. Kalan borç: '+tl(borc(i)))})},
+hesap(i){const l=[...db.satis.filter(s=>s.musteri===i&&!s.iptal).map(s=>({t:s.t,a:s.odeme==='devir'?'Eski borç':s.satir.map(x=>mik(x.miktar)+' '+x.ad).join(', '),n:s.toplam})),...db.tahsilat.filter(s=>s.musteri===i).map(s=>({t:s.t,a:'Ödeme',n:-s.tutar,s:s.id}))].sort((a,b)=>a.t-b.t);
+ pencere(mus(i).ad,`<div class="scroll" style="max-height:50vh;overflow:auto"><table>${l.map(x=>`<tr><td>${tarih(x.t)}</td><td>${esc(x.a)}${x.s?` <button type="button" class="btn d s" data-a="tahSil" data-i="${x.s}">Geri Al</button>`:''}</td><td class="r">${tl(x.n)}</td></tr>`).join('')||'<tr><td>Hareket yok.</td></tr>'}</table></div><p>Kalan borç: <b>${tl(borc(i))}</b></p>`,'',()=>{})},
+tahSil(i){$('#dlg').close();const x=db.tahsilat.find(a=>a.id===i);pencere(tl(x.tutar)+' ödeme geri alınsın mı?','<p>Tutar müşterinin borcuna yeniden eklenir.</p>','Ödemeyi Geri Al',()=>{db.tahsilat=db.tahsilat.filter(a=>a.id!==i);bitir('Ödeme geri alındı.')},1)},
+giderForm(){pencere('Gider Ekle',alan('Açıklama','ad','','placeholder="Kira, fatura, mal alımı"')+alan('Tutar (₺)','t','',para)+nk,'Gideri Kaydet',v=>{const t=kurus(v.t);if(!v.ad.trim())return 'Açıklama yazın.';if(!t)return 'Geçerli bir tutar yazın.';db.gider.push({id:id(),t:zaman(),ad:v.ad.trim(),tutar:t,nakit:!!v.nakit});bitir('Gider kaydedildi.')})},
+giderSil(i){pencere('Gider silinsin mi?','','Gideri Sil',()=>{db.gider=db.gider.filter(g=>g.id!==i);bitir('Gider silindi.')},1)},
+acilis(){pencere('Kasa Açılışı',alan('Gün başında kasadaki nakit (₺)','t',yaz(db.acilis[gun]),para),'Kaydet',v=>{const t=kurus(v.t);if(Number.isNaN(t))return 'Geçerli bir tutar yazın.';db.acilis[gun]=t||0;bitir()})},
+iptal(i){const s=db.satis.find(x=>x.id===i);pencere(`${s.no} numaralı satış iptal edilsin mi?`,`<p>${tl(s.toplam)} raporlardan düşer, ürünler stoğa geri eklenir.</p>`,'Satışı İptal Et',()=>{s.iptal=true;s.satir.forEach(l=>{const u=db.urun.find(x=>x.id===l.urun);if(u&&u.stok!=null)u.stok=+(u.stok+l.miktar).toFixed(3)});bitir('Satış iptal edildi.')},1)},
+fis(i){fisYaz(db.satis.find(x=>x.id===i))},
+satisCsv(){indir('Satislar '+bugun()+'.csv',csv([['No','Tarih','Saat','Ürünler','Ödeme','Müşteri','Tutar','Durum'],...db.satis.filter(s=>s.odeme!=='devir').map(s=>[s.no,tarih(s.t),saat(s.t),s.satir.map(x=>mik(x.miktar)+' '+x.ad).join(', '),ODE[s.odeme],mus(s.musteri)?.ad,yaz(s.toplam),s.iptal?'İptal':''])]),'text/csv')},
+adForm(){pencere('Dükkân Adı',alan('Ad','ad',db.ad),'Kaydet',v=>{if(!v.ad.trim())return 'Bir ad yazın.';db.ad=v.ad.trim();bitir()})},
+yedekAl(){const d=new Date();indir(`Dukkan Yedek ${bugun()} ${String(d.getHours()).padStart(2,'0')}-${String(d.getMinutes()).padStart(2,'0')}.json`,JSON.stringify(db),'application/json')!==undefined||APP||IOS||yedekBitti()},
+yedekYukle(){$('#file').click()}};
+function fisYaz(s){$('#fis').innerHTML=`<h3>${esc(db.ad)}</h3><p>${tarih(s.t)} ${saat(s.t)}${s.masa?' · '+esc(s.masa):''}${s.no?' · No '+s.no:''}</p><table>${s.satir.map(l=>`<tr><td>${esc(l.ad)}<br>${mik(l.miktar)} ${esc(l.birim)} × ${tl(l.fiyat)}</td><td class="r">${tl(satirTop(l))}</td></tr>`).join('')}${s.indirim?`<tr><td>İndirim</td><td class="r">−${tl(s.indirim)}</td></tr>`:''}<tr><td><b>TOPLAM${s.odeme?' ('+ODE[s.odeme]+')':''}</b></td><td class="r"><b>${tl(s.toplam)}</b></td></tr></table><p>Bilgi fişidir, mali değeri yoktur.</p>`;yazdir()}
+function yedekBitti(){db.sonYedek=Date.now();bitir(APP||IOS?'Yedek kaydedildi.':'Yedek, İndirilenler klasörüne kaydedildi.')}
+function dosyaBitti(ad,ok){if(!ok)mesaj('Dosya kaydedilmedi.');else if(ad.startsWith('Dukkan Yedek'))yedekBitti();else mesaj('Dosya kaydedildi.')}
+function geri(){if($('#dlg').open){$('#dlg').close();return true}if(tab!=='satis'||!masaSec){A.tab('satis');return true}return false}
+function devir(m,b){db.satis.push({id:id(),no:0,t:Date.now(),satir:[],indirim:0,toplam:b,odeme:'devir',musteri:m})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.i,b)});
+document.addEventListener('change',e=>{const c=e.target.dataset.c,v=e.target.value,l=db.sepet[e.target.dataset.i];if(!c)return;
+ if(c==='gun'){gun=v||bugun();return ciz()}if(c==='sara'){sara=v.trim();sadet=200;return ciz()}if(c==='ara'){ara=v.trim();return ciz()}
+ if(c==='miktar'){const n=sayi(v);if(n>0){l.miktar=n;l.giden=Math.min(l.giden||0,n)}else mesaj('Geçerli bir miktar yazın.')}
+ if(c==='fiyat'){const n=kurus(v);if(n!=null&&!Number.isNaN(n))l.fiyat=n;else mesaj('Geçerli bir fiyat yazın.')}
+ if(c==='indirim'){const n=kurus(v);if(Number.isNaN(n))mesaj('Geçerli bir indirim yazın.');else db.indirim=n||0}
+ /* tıklanan düğme kaybolmasın diye çizimi ertele */
+ kaydet();const t=$('#toplam');if(t)t.textContent=tl(genel());setTimeout(()=>{if(!$('#dlg').open&&tab==='satis'&&!document.activeElement?.dataset.c)ciz()},250)});
+document.addEventListener('input',e=>{if(e.target.id==='q')karolar()});
+document.addEventListener('keydown',e=>{
+ if(e.target.id==='q'&&e.key==='Enter'){const q=e.target.value.trim();if(!q)return;const u=db.urun.find(x=>x.barkod===q)||(l=>l.length===1?l[0]:null)(db.urun.filter(x=>kucuk(x.ad).includes(kucuk(q))));if(u)sepeteEkle(u);else if(!$('.tile'))A.urunForm(undefined,{dataset:{q:1}});return}
+ if(e.key==='Enter'&&e.target.dataset.c)e.target.blur();
+ if(tab==='satis'&&!masaSec&&!$('#dlg').open&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.key!==' ')$('#q').focus()});
+$('#file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{let y;try{y=JSON.parse(t)}catch(_){}if(!y||!['urun','satis','musteri','tahsilat','gider','sepet'].every(k=>Array.isArray(y[k])))return mesaj('Bu dosya geçerli bir yedek değil.');
+ pencere('Yedek geri yüklensin mi?',`<p>Yedekte ${y.urun.length} ürün ve ${y.satis.length} satış var. Bu bilgisayardaki şimdiki kayıtların yerine geçer.</p>`,'Geri Yükle',()=>{db=Object.assign(bos(),y);menuYukle();bitir('Yedek geri yüklendi.')},1)})});
+addEventListener('storage',e=>{if(e.key===KEY){yukle();if(!$('#dlg').open)ciz()}});
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('#ad').insertAdjacentHTML('beforeend',' <small style="font-weight:400;font-size:12px">İnternetsiz hazır</small>');hazir=true}).catch(()=>{})}
+yukle();menuYukle();navigator.storage?.persist?.().catch(()=>{});kaydet();ciz();
+</script>
+</body>
+</html>
